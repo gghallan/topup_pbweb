@@ -27,9 +27,9 @@ setiap orang mengerjakan satu branch terpisah lalu mengirim pull request menuju 
 
 | branch | penanggung jawab | isi tugas |
 | --- | --- | --- |
-| auth-admin | koordinator | login, register, sanctum, middleware admin, seeder admin |
-| catalog | anggota 2 | tabel games dan products, seeder data game, halaman daftar game dan nominal |
-| order | anggota 3 | tabel orders, checkout, simulasi pembayaran, riwayat order, halaman verifikasi admin |
+| auth-admin | gghallan | login, register, sanctum, middleware admin, seeder admin |
+| catalog | Pirzzn0 | tabel games dan products, seeder data game, halaman daftar game dan nominal |
+| order | vinopga94 | tabel orders, checkout, simulasi pembayaran, riwayat order, halaman verifikasi admin |
 
 ## alur kerja
 
