@@ -21,6 +21,38 @@ app_key hanya dibuat sekali oleh koordinator kemudian dibagikan ke seluruh tim m
 
 file .env tidak boleh di-commit karena repository ini bersifat publik.
 
+## api auth
+
+sistem memakai sanctum untuk token. endpoint yang tersedia:
+
+| method | url | keterangan |
+| --- | --- | --- |
+| post | /api/register | daftar akun baru, langsung dapat token |
+| post | /api/login | masuk, dapat token |
+| post | /api/logout | keluar, token yang dipakai jadi tidak berlaku |
+| get | /api/me | lihat data akun yang sedang masuk |
+
+contoh ambil token:
+
+```sh
+curl -X POST http://127.0.0.1:8000/api/login -H "Content-Type: application/json" -d "{\"email\":\"admin@topup.test\",\"password\":\"password\"}"
+```
+
+response berisi `token`, lalu dipakai pada header request berikutnya:
+
+```sh
+curl http://127.0.0.1:8000/api/me -H "Authorization: Bearer TOKEN_DARI_LOGIN"
+```
+
+akun admin dibuat lewat seeder, jadi setelah clone jalankan:
+
+```sh
+php artisan migrate
+php artisan db:seed
+```
+
+email `admin@topup.test`, password `password`. ini hanya untuk keperluan lokal, jangan dipakai pada server yang bisa diakses publik.
+
 ## pembagian tugas
 
 setiap orang mengerjakan satu branch terpisah lalu mengirim pull request menuju main.
