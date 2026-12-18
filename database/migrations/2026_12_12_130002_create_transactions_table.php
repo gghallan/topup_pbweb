@@ -11,7 +11,7 @@ return new class extends Migration
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
-            $table->foreignId('product_id')->constrained()->cascadeOnUpdate()->restrictOnDelete();
+            $table->unsignedBigInteger('product_id')->index();
             $table->string('game_user_id');
             $table->string('server')->nullable();
             $table->decimal('total', 12, 2);
