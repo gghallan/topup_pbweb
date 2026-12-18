@@ -4,10 +4,7 @@ use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\TransactionController;
 use Illuminate\Support\Facades\Route;
 
-/*
-| File ini didaftarkan di bootstrap/app.php dengan prefix 'api' dan middleware 'api',
-| jadi semua route di bawah otomatis jadi /api/...
-*/
+// route order, dipanggil lewat routes/api.php jadi otomatis pakai prefix /api
 
 Route::get('/payment-methods', [PaymentController::class, 'methods']);
 
@@ -18,5 +15,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/transactions/{id}', [TransactionController::class, 'show'])->whereNumber('id');
     Route::post('/transactions/{id}/pay', [PaymentController::class, 'pay'])->whereNumber('id');
 
-    Route::post('/admin/transactions/{id}/verify', [TransactionController::class, 'verify'])->whereNumber('id');
+    Route::post('/admin/transactions/{id}/verify', [TransactionController::class, 'verify'])
+        ->middleware('admin')
+        ->whereNumber('id');
 });
