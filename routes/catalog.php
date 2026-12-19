@@ -1,9 +1,8 @@
 <?php
 
+use App\Http\Controllers\GameController;
 use Illuminate\Support\Facades\Route;
 
-// route katalog (games dan products), dikerjakan di branch catalog
-// pemilik: Pirzzn0
-// contoh yang nanti ditambah:
-// Route::get('/games', [GameController::class, 'index']);
-// Route::get('/games/{id}/products', [ProductController::class, 'index']);
+Route::get('/games', [GameController::class, 'index'])->name('games.index');
+Route::get('/games/{id}', [GameController::class, 'show'])->whereNumber('id')->name('games.show');
+Route::get('/games/{id}/products', [GameController::class, 'products'])->whereNumber('id')->name('games.products');
