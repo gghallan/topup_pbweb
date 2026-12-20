@@ -23,7 +23,8 @@ class AdminMiddlewareTest extends TestCase
     {
         $res=$this->get('/');
         $res->assertStatus(200);
-        $res->assertSee('topup game');
+        $res->assertSee('TopUp Game');
+        $res->assertSee('Keranjang Belanja');
     }
 
     public function test_guest_ditolak_middleware_admin(): void
